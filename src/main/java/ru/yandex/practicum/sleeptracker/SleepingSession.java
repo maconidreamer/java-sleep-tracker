@@ -32,6 +32,10 @@ public class SleepingSession {
     }
 
     public long getDurationMinutes() {
+        if (start == null || end == null) {
+            return 0;
+        }
+
         return Duration.between(start, end).toMinutes();
     }
 }
